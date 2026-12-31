@@ -1,0 +1,18 @@
+cell,movie,cell_type,crop_x,crop_y,crop_w,crop_h,centre_x,centre_y,radius,neighbour_oval,excluded_angles,left_out_because
+cell1,image_2,mesoderm,1670,640,405,460,228,205,120,307 361 120 120,44-110,none
+cell2,image_2,mesoderm,150,55,440,410,239,202,141,none,none,no GFP above background
+cell3,image_2,mesoderm,45,1140,430,440,195,227,115,-15 390 135 110,none,none
+cell4,Embryos 2,mesoderm,1835,340,435,422,216,229,95,none,none,none
+cell5,Embryos 2,mesoderm,441,501,533,522,254,282,115,none,none,none
+cell6,Embryos 2,mesoderm,131,1250,446,454,247,247,113,none,none,none
+cell7,Embryos 3,mesoderm,455,316,514,515,245,230,130,none,none,none
+cell8,Embryos 3,mesoderm,1500,381,594,563,261,312,115,none,none,none
+cell9,Embryos 3,mesoderm,940,962,545,554,258,282,158,371 347 540 600,none,none
+cell10,Embryos 3,mesoderm,1287,1262,488,463,278,264,149,-352 -390 520 580,185-255,none
+cell11,Embryo 5,mesoderm,1143,1368,527,524,266,279,150,442 177 630 630,none,none
+cell12,DSMO_12,endoderm,464,240,554,545,328,275,147,none,none,none
+cell13,DSMO_12,endoderm,1196,994,454,458,208,208,120,none,none,none
+cell14,DSMO_12,endoderm,130,1014,424,446,232,239,129,none,none,none
+cell15,DSMO_12,endoderm,557,1420,447,450,237,246,133,none,none,none
+cell16,DSMO_10,endoderm,665,1540,426,448,242,205,124,none,none,none
+cell17,DSMO_10,endoderm,1250,1184,508,512,237,265,144,none,none,one large travelling bleb
