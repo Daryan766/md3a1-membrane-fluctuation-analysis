@@ -29,7 +29,7 @@ def level(image, inside, outside):
 def main(results, movie_dir):
     rows, strips = [], []
     for cell in cells.itertuples():
-        _, radius, included = read_table(results / "unregistered", cell.cell)
+        _, radius, included = read_table(results / "unregistered", cell.cell, edge="threshold")
         mean_radius = np.nanmean(radius[included])
         mrfp = [im.astype(float) for im in read_frames(movie_dir, cell, "mrfp", FRAMES)]
         gfp = read_frames(movie_dir, cell, "gfp", [0])[0].astype(float)

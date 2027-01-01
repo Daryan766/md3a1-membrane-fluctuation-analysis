@@ -3,7 +3,7 @@
 AI use: written by Claude (Anthropic); see README.md.
 
 Usage:  python recentred_index.py RESULTS
-Takes each unregistered outline, re-measures it from that frame's own centroid and
+Run membrane_edge.py first. Takes each unregistered outline, re-measures it from that frame's own centroid and
 recomputes the fluctuation index. Also records how far the outline centre moved, and
 draws a kymograph per cell: one bleb travelling round the cell is a diagonal band,
 separate blebs are short patches.

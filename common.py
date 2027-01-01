@@ -18,9 +18,13 @@ cells["um_per_px"] = cells.movie.map(movies.um_per_px)
 cells["in_main_analysis"] = cells.left_out_because == "none"
 
 
-def read_table(folder, cell):
-    """Membrane table of one cell: angles, radius in px (angle x frame), included angles."""
-    table = pd.read_csv(Path(folder) / f"{cell}_membrane_table.csv")
+def read_table(folder, cell, edge="membrane"):
+    """Outline of one cell: angles, radius in px (angle x frame), included angles.
+
+    edge: "membrane" (membrane_edge.py, the main measurement) or "threshold" (Analyse_Cell.ijm).
+    """
+    suffix = {"membrane": "membrane_edge", "threshold": "membrane_table"}[edge]
+    table = pd.read_csv(Path(folder) / f"{cell}_{suffix}.csv")
     radius = table[[f"t{i}_px" for i in range(1, N_FRAMES + 1)]].to_numpy(float)
     return table.Angle.to_numpy(), radius, table.Included.to_numpy() == 1
 
@@ -29,6 +33,11 @@ def fluctuation_index(radius, included):
     """Mean over angles of the SD over time of radius / the cell's mean radius."""
     r = radius[included]
     return np.nanmean(np.nanstd(r / np.nanmean(r), axis=1, ddof=1))
+
+
+def amplitude(radius, included):
+    """Mean over angles of the SD over time of the radius itself, in px."""
+    return np.nanmean(np.nanstd(radius[included], axis=1, ddof=1))
 
 
 def read_frames(movie_dir, cell, channel, frames, window=None):
